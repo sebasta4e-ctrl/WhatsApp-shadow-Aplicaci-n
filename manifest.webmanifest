@@ -1,0 +1,10 @@
+{
+  "name": "WHATSAPP SHADOW",
+  "short_name": "SHADOW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070d1b",
+  "theme_color": "#071329",
+  "description": "Espacio personal independiente"
+}

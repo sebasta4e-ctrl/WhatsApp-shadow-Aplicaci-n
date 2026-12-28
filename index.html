@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071329">
+<meta name="description" content="WHATSAPP SHADOW — espacio personal independiente">
+<link rel="manifest" href="manifest.webmanifest">
+<title>WHATSAPP SHADOW</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1b;--surface:#0e1930;--card:#12213d;--line:#263e68;--blue:#287bff;--glow:#62a5ff;--muted:#91a8ce;--white:#eaf1ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:720px;margin:auto;padding:0 18px 28px}.top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800;letter-spacing:2px}.logo{width:40px;height:40px;border-radius:13px;background:#102b58;color:var(--glow);display:grid;place-items:center;font-size:23px}.sub{font-size:9px;color:#91a9d2;letter-spacing:1.6px}
+button{font:inherit;cursor:pointer}.lock{border:1px solid var(--line);background:var(--surface);color:#b9d2ff;border-radius:12px;padding:10px}
+.hero{margin:20px 0 14px;padding:22px;border:1px solid #294b80;border-radius:22px;background:radial-gradient(ellipse at 95% 0%,#183b6a 0,transparent 55%),linear-gradient(140deg,#10264a,#0b1428 75%)}
+.eyebrow{font-size:9px;letter-spacing:1.6px;color:#91a9d2;font-weight:700}.hero h1{font-size:34px;line-height:1.08;margin:12px 0}.hero em{font-style:normal;color:#64a6ff}.hero p{color:#b0c2df;font-size:13px;line-height:1.6}.foot{border-top:1px solid #29436d;padding-top:12px;color:#a0b5d8;font:10px monospace;display:flex;justify-content:space-between}
+.security{background:#0d1930;border:1px solid var(--line);border-radius:15px;padding:13px;display:flex;align-items:center;gap:12px}.security .symbol{background:#183969;color:#75b5ff;border-radius:11px;padding:10px}.security div:nth-child(2){flex:1}.security small{display:block;color:var(--muted);margin-top:4px}
+nav{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);margin:22px 0}nav button{background:none;border:0;color:#94a9cb;padding:0 9px 12px;font-size:12px}nav button.active{color:#75b5ff;border-bottom:2px solid var(--blue)}
+.head{display:flex;justify-content:space-between;align-items:end;margin:20px 0 12px}.head h2{font-size:20px;margin:5px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile,.list{background:var(--surface);border:1px solid var(--line);border-radius:16px}.tile{padding:14px;min-height:110px;text-align:left;color:var(--white)}.tile b,.tile small{display:block;margin-top:8px}.tile small{color:var(--muted);font-size:11px}
+.action{background:var(--blue);color:white;border:0;border-radius:11px;padding:10px 13px;font-size:12px;font-weight:700}
+.list{overflow:hidden}.item{padding:14px;border-bottom:1px solid #243958}.item:last-child{border:0}.item small{display:block;color:var(--muted);margin-top:5px}
+.search,input,textarea{background:#081329;border:1px solid #29466f;border-radius:11px;color:var(--white);padding:12px;width:100%;margin:8px 0 12px}
+.notice{margin-top:14px;padding:12px;border:1px solid #34527e;background:#12213d;border-radius:13px;color:#b5caeb;font-size:11px;line-height:1.5}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:end;justify-content:center;padding:14px}.panel{width:min(100%,480px);background:#10203b;border:1px solid #34527e;border-radius:22px;padding:20px}.panel h2{margin-top:0}.panel label{font-size:12px;color:#c0d2ef}.panel .action{width:100%;margin-top:8px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;color:#879fc4;font-size:10px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand"><div class="logo">◉</div><div>SHADOW<div class="sub">TU ESPACIO PRIVADO</div></div></div><button class="lock" onclick="showLock()">🔒</button></header>
+<section class="hero"><div class="eyebrow">PRIVACIDAD ACTIVA</div><h1>Tu mundo,<br><em>en privado.</em></h1><p>Un espacio independiente para guardar tus propios contactos, notas y fotos.</p><div class="foot"><span>● ESPACIO LISTO</span><span>SESIÓN ACTIVA</span></div></section>
+<section class="security"><div class="symbol">🔐</div><div><b>Seguridad del dispositivo</b><small id="pinStatus">PIN de demostración sin configurar</small></div><button class="action" onclick="openModal('pinModal')">Configurar</button></section>
+<nav><button class="active" data-tab="Inicio">Inicio</button><button data-tab="Contactos">Contactos</button><button data-tab="Chats">Notas</button><button data-tab="Fotos">Fotos</button></nav>
+<section id="content"></section>
+<footer>WHATSAPP SHADOW · Aplicación independiente. No lee, oculta ni modifica mensajes o contactos de WhatsApp.</footer>
+</main>
+<div class="modal" id="pinModal"><div class="panel"><h2>Configurar PIN</h2><p class="notice">Demostración: este PIN no está cifrado y no protege datos sensibles.</p><label>PIN de 4 dígitos<input id="pinInput" inputmode="numeric" maxlength="4" placeholder="••••"></label><button class="action" onclick="savePin()">Guardar PIN de demostración</button><button class="lock" onclick="closeModal('pinModal')">Cancelar</button></div></div>
+<div class="modal" id="entryModal"><div class="panel"><h2 id="entryTitle">Nuevo registro</h2><label id="fieldOneLabel">Nombre<input id="fieldOne"></label><label id="fieldTwoLabel">Detalle<input id="fieldTwo"></label><button class="action" onclick="saveEntry()">Guardar</button><button class="lock" onclick="closeModal('entryModal')">Cancelar</button></div></div>
+<script>
+const data={Contactos:[],Chats:[],Fotos:[]};let current='Inicio',entryType='Contactos';
+const content=document.getElementById('content');
+function render(){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===current));
+ if(current==='Inicio'){content.innerHTML=`<div class="head"><div><div class="eyebrow">ACCESOS RÁPIDOS</div><h2>Tu espacio</h2></div></div><div class="grid"><button class="tile" onclick="switchTab('Contactos')">👥<b>Contactos</b><small>${data.Contactos.length} guardados</small></button><button class="tile" onclick="switchTab('Chats')">💬<b>Notas privadas</b><small>${data.Chats.length} registros</small></button><button class="tile" onclick="calculator()">🧮<b>Calculadora</b><small>Vista de demostración</small></button><button class="tile" onclick="switchTab('Fotos')">🖼️<b>Fotos</b><small>${data.Fotos.length} imágenes</small></button></div><div class="notice">Shadow es independiente. No accede a los chats de WhatsApp.</div>`;return}
+ const titles={Contactos:'Contactos privados',Chats:'Notas privadas',Fotos:'Carpeta de fotos'};
+ let html=`<div class="head"><div><div class="eyebrow">ESPACIO PERSONAL</div><h2>${titles[current]}</h2></div>`;
+ if(current!=='Fotos')html+=`<button class="action" onclick="newEntry('${current}')">+ Añadir</button>`;else html+=`<label class="action">+ Fotos<input type="file" accept="image/*" multiple hidden onchange="addPhotos(event)"></label>`;
+ html+=`</div>`;
+ if(current==='Fotos'){html+='<div class="photos">'+data.Fotos.map(src=>`<img src="${src}">`).join('')+'</div><div class="notice">Las fotos solo se mantienen en esta sesión de demostración; no uses información sensible.</div>'}
+ else html+='<div class="list">'+(data[current].map(x=>`<div class="item"><b>${escapeHtml(x.title)}</b><small>${escapeHtml(x.detail)}</small></div>`).join('')||'<div class="item">Todavía no hay registros.</div>')+'</div>';
+ content.innerHTML=html;
+}
+function switchTab(t){current=t;render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function newEntry(t){entryType=t;document.getElementById('entryTitle').textContent=t==='Contactos'?'Nuevo contacto':'Nueva nota privada';document.getElementById('fieldOneLabel').childNodes[0].textContent=t==='Contactos'?'Nombre':'Título';document.getElementById('fieldTwoLabel').childNodes[0].textContent='Detalle';document.getElementById('fieldOne').value='';document.getElementById('fieldTwo').value='';openModal('entryModal')}
+function saveEntry(){let title=document.getElementById('fieldOne').value.trim();if(!title)return;data[entryType].unshift({title,detail:document.getElementById('fieldTwo').value.trim()});closeModal('entryModal');render()}
+function addPhotos(e){[...e.target.files].forEach(f=>{let r=new FileReader();r.onload=()=>{data.Fotos.push(r.result);render()};r.readAsDataURL(f)})}
+function openModal(id){document.getElementById(id).style.display='flex'}function closeModal(id){document.getElementById(id).style.display='none'}
+function savePin(){let p=document.getElementById('pinInput').value;if(!/^\d{4}$/.test(p)){alert('Escribe 4 dígitos');return}document.getElementById('pinStatus').textContent='PIN de demostración configurado';closeModal('pinModal');document.getElementById('pinInput').value=''}
+function showLock(){alert('El bloqueo real con huella y PIN requiere una versión nativa Android. Esta PWA es una demostración.')}
+function calculator(){alert('Calculadora de demostración. No es una pantalla de acceso seguro.')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+render();
+</script>
+</body></html>
